@@ -8,17 +8,20 @@ import '../styles/brand.css';
 const isDesktop = () => window.matchMedia('(min-width: 992px)').matches;
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false); // মোবাইলে হ্যামবার্গার মেনু
-  const [openIdx, setOpenIdx] = useState(null); // কোন ড্রপডাউন খোলা
+  const [menuOpen, setMenuOpen] = useState(false); 
+  const [openIdx, setOpenIdx] = useState(null);
+  const [openSub, setOpenSub] = useState(null); 
   const rootRef = useRef(null);
   const { pathname } = useLocation();
 
   const closeAll = () => {
     setOpenIdx(null);
+    setOpenSub(null);
     setMenuOpen(false);
   };
 
   useEffect(closeAll, [pathname]);
+  useEffect(() => setOpenSub(null), [openIdx]);
 
   useEffect(() => {
     const onPointerDown = (e) => {
@@ -60,28 +63,56 @@ export default function Navbar() {
                   <li
                     key={item.label}
                     className="nav-item dropdown"
-                    onMouseEnter={() => isDesktop() && setOpenIdx(i)}
-                    onMouseLeave={() => isDesktop() && setOpenIdx(null)}
+                    onMouseEnter={() => !item.clickOnly && isDesktop() && setOpenIdx(i)}
+                    onMouseLeave={() => !item.clickOnly && isDesktop() && setOpenIdx(null)}
                   >
                     <button
                       type="button"
                       className={`nav-link dropdown-toggle${openIdx === i ? ' show' : ''}`}
                       aria-expanded={openIdx === i}
-                      onClick={() => setOpenIdx(isDesktop() ? i : openIdx === i ? null : i)}
+                      onClick={() => setOpenIdx(isDesktop() && !item.clickOnly ? i : openIdx === i ? null : i)}
                     >
                       {item.label}
                     </button>
                     <ul
-                      className={`dropdown-menu${item.alignEnd ? ' dropdown-menu-lg-end' : ''}${openIdx === i ? ' show' : ''}`}
+                      className={`dropdown-menu${item.alignEnd ? ' dropdown-menu-lg-end' : ''}${item.children.some((c) => c.children) ? ' has-submenu' : ''}${openIdx === i ? ' show' : ''}`}
                       data-bs-popper="static"
                     >
-                      {item.children.map((c) => (
-                        <li key={c.label}>
-                          <AppLink className="dropdown-item" to={c.to} onClick={closeAll}>
-                            {c.label}
-                          </AppLink>
-                        </li>
-                      ))}
+                      {item.children.map((c) =>
+                        c.children ? (
+                          <li
+                            key={c.label}
+                            className="dropdown-submenu"
+                            onMouseEnter={() => isDesktop() && setOpenSub(c.label)}
+                            onMouseLeave={() => isDesktop() && setOpenSub(null)}
+                          >
+                            <button
+                              type="button"
+                              className={`dropdown-item dropdown-submenu-toggle${openSub === c.label ? ' active-sub' : ''}`}
+                              aria-expanded={openSub === c.label}
+                              onClick={() => setOpenSub(openSub === c.label ? null : c.label)}
+                            >
+                              <span>{c.label}</span>
+                              <i aria-hidden="true" className="submenu-caret" />
+                            </button>
+                            <ul className={`dropdown-menu submenu${openSub === c.label ? ' show' : ''}`}>
+                              {c.children.map((d) => (
+                                <li key={d.label}>
+                                  <AppLink className="dropdown-item" to={d.to} onClick={closeAll}>
+                                    {d.label}
+                                  </AppLink>
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                        ) : (
+                          <li key={c.label}>
+                            <AppLink className="dropdown-item" to={c.to} onClick={closeAll}>
+                              {c.label}
+                            </AppLink>
+                          </li>
+                        )
+                      )}
                     </ul>
                   </li>
                 ) : (

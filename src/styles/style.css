@@ -217,7 +217,6 @@ body {
   .page-body aside { position: sticky; top: 6rem; align-self: flex-start; }
 }
 
-/* ---------- Long dropdowns: scroll inside the menu ---------- */
 .navbar .dropdown-menu {
   max-height: calc(100vh - 6rem);
   max-height: calc(100dvh - 6rem);
@@ -230,7 +229,6 @@ body {
 .navbar .dropdown-menu::-webkit-scrollbar-thumb { background: var(--brass); border-radius: 4px; }
 .navbar .dropdown-menu::-webkit-scrollbar-track { background: transparent; }
 
-/* Mobile: whole opened menu scrolls, and each dropdown has its own height cap */
 @media (max-width: 991.98px) {
   .navbar-collapse {
     max-height: calc(100vh - 5rem);
@@ -298,7 +296,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .hero { background: var(--green-ink); }
 .hero-slider {
   position: relative;
-  display: grid;                 /* সব স্লাইড একই জায়গায় স্তূপ হয়ে থাকে */
+  display: grid;                 
   overflow: hidden;
   touch-action: pan-y;
   background: var(--green-deep);
@@ -317,15 +315,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .hero-slide img {
   display: block;
   width: 100%;
-  height: auto;                  /* ছবির অনুপাত অনুযায়ী */
-  max-height: 40vh;              /* মোবাইল: স্ক্রিনের ৪০% পর্যন্ত */
+  height: auto;                  
+  max-height: 40vh;             
   max-height: 40dvh;
   object-fit: fill;
   object-position: center;
 }
 @media (min-width: 768px) {
   .hero-slide img {
-    max-height: 50vh;            /* ডেস্কটপ: স্ক্রিনের ৫০% পর্যন্ত */
+    max-height: 50vh;            
     max-height: min(50dvh, 460px);
   }
 }
@@ -523,15 +521,36 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .notfound { padding: 5rem 0; text-align: center; }
 .notfound h1 { font-family: "Noto Serif Bengali", serif; color: var(--green-deep); }
 
-/* dl > div গ্রুপিং (React FactsCard) */
 .facts > div { margin-bottom: .85rem; }
 .facts > div:last-child { margin-bottom: 0; }
 .facts > div > dd { margin-bottom: 0; }
 
-/* ---------- Footer: developer credit ---------- */
 .footer-bottom {
   display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.5rem;
 }
 .footer-bottom .footer-copy { margin: 0; }
 .site-footer a.dev-link { color: var(--gold-soft); font-weight: 500; }
 .site-footer a.dev-link:hover { color: #fff; text-decoration: underline; }
+.dropdown-submenu { position: relative; }
+.dropdown-submenu-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%; text-align: start;
+}
+.dropdown-submenu-toggle.active-sub { background: var(--green-deep); color: var(--gold-soft); }
+.submenu-caret {
+  flex: none; width: .5rem; height: .5rem;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+@media (min-width: 992px) {
+  .navbar .dropdown-submenu > .submenu { top: -.4rem; left: 100%; margin: 0; min-width: 22rem; }
+  .navbar .dropdown-menu-lg-end .dropdown-submenu > .submenu { left: auto; right: 100%; }
+  .navbar .dropdown-menu-lg-end .submenu-caret { transform: rotate(-135deg); order: -1; }
+}
+@media (max-width: 991.98px) {
+  .navbar .submenu { position: static; margin: 0 0 .25rem .75rem; }
+  .submenu-caret { transform: rotate(135deg); }
+  .dropdown-submenu-toggle[aria-expanded="true"] .submenu-caret { transform: rotate(-45deg); }
+}
+
+.navbar .dropdown-menu.has-submenu { overflow: visible; max-height: none; }
