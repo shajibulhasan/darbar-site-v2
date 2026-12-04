@@ -3,13 +3,10 @@ import { Link } from 'react-router-dom';
 import usePageTitle from '../components/usePageTitle.js';
 import '../styles/salika.css';
 
-// পিডিএফ ফাইল: public/pdf/salika.pdf (নতুন ফাইল দিলে একই নামে বদলে দিন)
 const PDF_URL = `${import.meta.env.BASE_URL}pdf/salika.pdf`;
 const PDF_VIEW_URL = `${PDF_URL}#view=FitH`;
 const PDF_NAME = 'adabe-salika-o-ebadate-semaa.pdf';
 
-// ব্রাউজার পেজের ভেতরে পিডিএফ দেখাতে পারে কি না।
-// মোবাইল ব্রাউজার (বিশেষত iOS/Android) সাধারণত ভেতরে পুরো পিডিএফ দেখায় না — সেখানে নতুন ট্যাবে খোলা হবে।
 function canEmbedPdf() {
   if (typeof navigator === 'undefined') return false;
   const ua = navigator.userAgent || '';
@@ -62,7 +59,6 @@ export default function AdabeSalika() {
   const openReader = () => {
     if (canEmbedPdf()) {
       setReading(true);
-      // রিডার দেখা যাওয়ার পর সেখানে স্ক্রল করে নেওয়া
       requestAnimationFrame(() => readerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } else {
       window.open(PDF_URL, '_blank', 'noopener');

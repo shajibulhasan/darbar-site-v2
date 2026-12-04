@@ -1,10 +1,10 @@
-/* ---------- ওরশ ও নেওয়াজ সমূহ ---------- */
+
 .urs-group { margin-bottom: 3rem; scroll-margin-top: 5.5rem; }
 .urs-group:last-child { margin-bottom: 0; }
 .page-body .urs-group > h2 { margin-top: 2.5rem; }
 .page-body .intro + .urs-group > h2 { margin-top: 2rem; }
 
-/* তারিখ + বিবরণের তালিকা */
+
 .urs-list { list-style: none; margin: 0; padding: 0; }
 .urs-item {
   display: grid;
@@ -33,7 +33,6 @@
 .urs-list-compact .urs-item { grid-template-columns: 9.5rem minmax(0, 1fr); padding: .9rem 0; }
 .urs-list-compact .urs-date { font-size: 1.05rem; }
 
-/* ওরসের সময়ভিত্তিক ভাগ (সকাল/দ্বিপ্রহর/বিকাল) */
 .urs-slots { list-style: none; margin: .6rem 0 0; padding: 0; }
 .urs-slots li {
   margin-top: .55rem;
@@ -47,7 +46,6 @@
 .urs-note p { margin: .4rem 0 0; line-height: 1.95; }
 .urs-count { color: #6b6a5c; font-size: .92rem; }
 
-/* নেয়াজ সারণি */
 .neyaz-table {
   width: 100%;
   border-collapse: collapse;
@@ -78,7 +76,6 @@
   .urs-list-compact .urs-item { grid-template-columns: 1fr; }
 }
 
-/* মোবাইলে সারণি কার্ডের মতো সাজবে */
 @media (max-width: 575.98px) {
   .neyaz-table,
   .neyaz-table tbody,

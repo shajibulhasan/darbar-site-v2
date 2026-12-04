@@ -144,7 +144,6 @@ const intro = [
   },
 ];
 
-// লেখার ভেতরের আরবি অংশ আলাদা করে ডান থেকে বাঁয়ে দেখানো
 function Inline({ text }) {
   return text.split(/([\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*)/).map((part, i) =>
     i % 2 ? <span className="ar-inline" lang="ar" dir="rtl" key={i}>{part}</span> : part
@@ -153,7 +152,7 @@ function Inline({ text }) {
 
 export default function DarbarParichiti() {
   usePageTitle('দরবার পরিচিতি');
-  let n = 0; // ধারাবাহিক নম্বর (১ থেকে ১৮)
+  let n = 0; 
 
   return (
     <>
