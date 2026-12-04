@@ -1,11 +1,10 @@
-/* ---------- লোগো (নেভবার ও ফুটার) ---------- */
+
 .brand-with-logo {
   display: flex;
   align-items: center;
   gap: .7rem;
 }
 
-/* লোগোটি চৌকো, কালো ব্যাকগ্রাউন্ডের — কোণ কাটা না পড়ে তাই গোল নয়, হালকা গোলকোণা ফ্রেম */
 .brand-logo,
 .footer-logo {
   flex: none;

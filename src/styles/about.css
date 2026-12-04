@@ -1,4 +1,4 @@
-/* ---------- দরবার পরিচিতি ---------- */
+
 .about-group { margin-bottom: 3rem; scroll-margin-top: 5.5rem; }
 .about-group:last-child { margin-bottom: 0; }
 .page-body .about-group > h2 { margin-top: 2.5rem; }
@@ -44,13 +44,11 @@
   color: #6b6a5c;
 }
 
-/* শের/কালামের লেখায় বাঁ পাশে সোনালি রেখা */
 .quote-list.is-verse .quote-body {
   border-left: 3px solid var(--brass);
   padding-left: 1rem;
 }
 
-/* শুরুর গদ্য-লেখা (দরবার ইত্যাদি) */
 .page-body article > .about-group:first-child > h2 { margin-top: 0; }
 .about-prose p {
   font-family: "Noto Serif Bengali", serif;
