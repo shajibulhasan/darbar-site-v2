@@ -62,7 +62,7 @@ export default function Navbar() {
                 item.children ? (
                   <li
                     key={item.label}
-                    className="nav-item dropdown"
+                    className={`nav-item dropdown${item.twoLine ? ' nav-two-line' : ''}`}
                     onMouseEnter={() => !item.clickOnly && isDesktop() && setOpenIdx(i)}
                     onMouseLeave={() => !item.clickOnly && isDesktop() && setOpenIdx(null)}
                   >

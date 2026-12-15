@@ -5,7 +5,8 @@ import '../styles/brand.css';
 
 const links = [
   { to: '/about', label: 'দরবার পরিচিতি' },
-  { to: '/urs-neyaz', label: 'ওরশ ও নেওয়াজ সমূহ' },
+  { to: '/urs-neyaz', label: 'ওরস ও নেয়াজ সম্বলিত আকায়েদ নামা' },
+  { to: '/urs-neyaz-somuh', label: 'ওরশ ও নেওয়াজ সমূহ' },
   { to: '/committees/monoyon-porishad', label: 'মনোনয়ন পরিষদ' },
   { to: '/#committees', label: 'কমিটি সমূহ' },
   { to: '/#dayra', label: 'দায়রা শরীফ সমূহ' },

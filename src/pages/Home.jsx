@@ -8,7 +8,8 @@ const quickLinks = [
   { label: 'দরবার পরিচিতি', to: '/about' },
   { label: 'আদাবে সলীকা ও এবাদতে সেম্আ', to: '/adabe-salika' },
   { label: 'নুজুলী কিতাব সমূহ', to: '#' },
-  { label: 'ওরশ ও নেওয়াজ সমূহ', to: '/urs-neyaz' },
+  { label: 'ওরস ও নেয়াজ সম্বলিত আকায়েদ নামা', to: '/urs-neyaz' },
+  { label: 'ওরশ ও নেওয়াজ সমূহ', to: '/urs-neyaz-somuh' },
 ];
 
 export default function Home() {

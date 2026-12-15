@@ -5,7 +5,9 @@ import '../styles/salika.css';
 
 const PDF_URL = `${import.meta.env.BASE_URL}pdf/salika.pdf`;
 const PDF_VIEW_URL = `${PDF_URL}#view=FitH`;
-const PDF_NAME = 'adabe-salika-o-ebadate-semaa.pdf';
+const COVER_URL = `${import.meta.env.BASE_URL}images/Book%20Cover.png`;
+const COVER_FULL = `${import.meta.env.BASE_URL}images/Book%20Cover.png`;
+const PDF_NAME ='adabe-salika-o-ebadate-semaa.pdf';
 
 function canEmbedPdf() {
   if (typeof navigator === 'undefined') return false;
@@ -85,9 +87,9 @@ export default function AdabeSalika() {
           <div className="row">
             <div className="col-lg-10 col-xl-9">
               <div className="salika-card">
-                <div className="salika-cover" aria-hidden="true">
-                  <Icon name="book" />
-                </div>
+                <a className="salika-cover" href={COVER_FULL} target="_blank" rel="noopener noreferrer" title="বড় করে দেখুন">
+                  <img src={COVER_URL} alt="আদাবে সলীকা ও এবাদতে সেম্আ — বইয়ের প্রচ্ছদ" width="600" height="929" loading="eager" decoding="async" />
+                </a>
                 <div className="salika-card-body">
                   <h2 className="salika-card-title">আদাবে সলীকা ও এবাদতে সেম্আ</h2>
                   <p className="salika-card-meta">পিডিএফ বই · ২৮৮ পৃষ্ঠা · প্রায় ৫.২ MB</p>

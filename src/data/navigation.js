@@ -82,6 +82,7 @@ const navigation = [
   },
   {
     "label": "মনোনয়ন পরিষদ ও তদ অধীনে কমিটী সমূহ এবং বাই-ল",
+    "twoLine": true,
     "children": [
       {
         "label": "মনোনয়ন পরিষদ",
@@ -212,6 +213,10 @@ const navigation = [
   {
     "label": "ওরস ও নেয়াজ সম্বলিত আকায়েদ নামা",
     "to": "/urs-neyaz"
+  },
+  {
+    "label": "ওরশ ও নেওয়াজ সমূহ",
+    "to": "/urs-neyaz-somuh"
   }
 ];
 

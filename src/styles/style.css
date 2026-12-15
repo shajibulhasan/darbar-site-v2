@@ -554,3 +554,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 }
 
 .navbar .dropdown-menu.has-submenu { overflow: visible; max-height: none; }
+/* লম্বা মেনুর নাম বড় স্ক্রিনে ২ লাইনে ভাঙবে */
+@media (min-width: 992px) {
+  .navbar .nav-two-line > .nav-link {
+    width: 12.5rem;
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.5;
+  }
+}

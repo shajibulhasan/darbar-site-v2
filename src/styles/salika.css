@@ -10,16 +10,16 @@
 }
 .salika-cover {
   flex: none;
-  width: 7rem; aspect-ratio: 2 / 3;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--green-deep);
-  color: var(--brass);
-  border: 2px solid var(--brass);
-  outline: 4px solid var(--green-deep);
-  outline-offset: -8px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  display: block;
+  width: 10rem;
+  background: #fff;
+  border: 1px solid #e3dcc6;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+  transition: transform .2s, box-shadow .2s;
 }
-.salika-cover .salika-icon { width: 2.6rem; height: 2.6rem; }
+.salika-cover:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.salika-cover:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.salika-cover img { display: block; width: 100%; height: auto; }
 .salika-card-body { flex: 1; min-width: 0; }
 .salika-card-title {
   font-family: "Noto Serif Bengali", serif;
@@ -82,6 +82,7 @@
 
 @media (max-width: 575.98px) {
   .salika-card { flex-direction: column; text-align: center; padding: 1.25rem 1rem; }
+  .salika-cover { width: 11rem; max-width: 70%; }
   .salika-actions { justify-content: center; }
   .salika-btn { flex: 1 1 100%; justify-content: center; }
   .salika-tool span { display: none; }

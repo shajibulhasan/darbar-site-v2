@@ -65,7 +65,7 @@ const BN = '০১২৩৪৫৬৭৮৯';
 const bn = (n) => String(n).replace(/\d/g, (d) => BN[d]);
 
 export default function UrsNeyaz() {
-  usePageTitle('ওরশ ও নেওয়াজ সমূহ');
+  usePageTitle('ওরস ও নেয়াজ সম্বলিত আকায়েদ নামা');
 
   return (
     <>
@@ -74,10 +74,10 @@ export default function UrsNeyaz() {
           <nav aria-label="breadcrumb">
             <ol className="breadcrumb">
               <li className="breadcrumb-item"><Link to="/">হোম</Link></li>
-              <li className="breadcrumb-item active" aria-current="page">ওরশ ও নেওয়াজ সমূহ</li>
+              <li className="breadcrumb-item active" aria-current="page">ওরস ও নেয়াজ সম্বলিত আকায়েদ নামা</li>
             </ol>
           </nav>
-          <h1>ওরশ ও নেওয়াজ সমূহ</h1>
+          <h1>ওরস ও নেয়াজ সম্বলিত আকায়েদ নামা</h1>
           <p className="lead-line">প্রতি বৎসর নিম্নলিখিত তারিখাদিতে ওরস শরীফ ও নেয়াজ উদযাপিত হয়।</p>
         </div>
       </section>
